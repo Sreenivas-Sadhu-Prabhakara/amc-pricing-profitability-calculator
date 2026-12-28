@@ -154,6 +154,19 @@ test("the proposal will not print with a missing, stale-acknowledged or below-co
   assert.deepEqual(A.proposalBlockers(low, A.model(low)).blockers, []);
   low.price.comp = "30000";   // a new, lower price: the old tick does not carry over
   assert.match(A.proposalBlockers(low, A.model(low)).blockers.join(), /below its break-even/);
+  // Review fix: the tick was given for the comprehensive price alone. A cost that later rises puts the
+  // non-comprehensive price below cost too, and moves the comprehensive break-even: the old tick must not cover either.
+  const ack = example((s) => { Object.assign(s.p, ready.p); s.price.comp = "38900"; });
+  ack.p.ackBelow = A.ackKey(ack);
+  assert.deepEqual(A.proposalBlockers(ack, A.model(ack)).blockers, []);
+  ack.c.techMonthly = "32,000"; // non-comprehensive break-even 28,864 > its 28,000 price
+  assert.equal(A.model(ack).non.status, "loss");
+  assert.match(A.proposalBlockers(ack, A.model(ack)).blockers.join("\n"), /non-comprehensive price is below its break-even/);
+  const only = example((s) => { Object.assign(s.p, ready.p, { offer: "comp" }); s.price.comp = "38900"; });
+  only.p.ackBelow = A.ackKey(only); // ticked for a ₹84 loss...
+  assert.deepEqual(A.proposalBlockers(only, A.model(only)).blockers, []);
+  only.c.techMonthly = "32,000";   // ...which a cost change turns into a ₹5,584 loss: tick again
+  assert.match(A.proposalBlockers(only, A.model(only)).blockers.join("\n"), /comprehensive price is below its break-even/);
   const noParts = example((s) => { Object.assign(s.p, ready.p); s.assets[0].parts = ""; });
   assert.match(A.proposalBlockers(noParts, A.model(noParts)).blockers.join(), /parts reserve/);
   noParts.p.offer = "non"; // offering only the non-comprehensive contract does not need parts

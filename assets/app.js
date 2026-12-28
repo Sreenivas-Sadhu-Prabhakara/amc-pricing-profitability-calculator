@@ -298,7 +298,7 @@
     document.getElementById("calls-note").textContent = m.errors.length ? "" : "Your cost counts " + hours(m.counts.calls) + " breakdown calls a year (your expected figure). Whatever you promise here, a year with more calls costs you more.";
     var ack = document.getElementById("ack-box");
     ack.replaceChildren(below.length ? h("label", { className: "check" }, h("input", { type: "checkbox", checked: p.ackBelow === A.ackKey(st), onchange: function (e) { p.ackBelow = e.target.checked ? A.ackKey(st) : ""; save(); live(); } }),
-      " I am quoting the " + below.map(function (k) { return NAMES[k].toLowerCase(); }).join(" and ") + " price below cost on purpose. (Changing a price clears this tick.)") : "");
+      " I am quoting the " + below.map(function (k) { return NAMES[k].toLowerCase(); }).join(" and ") + " price below cost on purpose. (Changing a price, or a cost that moves the break-even, clears this tick.)") : "");
     document.getElementById("blockers").replaceChildren(chk.blockers.length ? errorList("Not ready to print:", chk.blockers) : verdict("good", "Ready to print", ["Check the preview below, then print or save it as a PDF."]));
     document.getElementById("print-btn").disabled = chk.blockers.length > 0;
 

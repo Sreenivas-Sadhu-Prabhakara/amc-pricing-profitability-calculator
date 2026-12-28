@@ -191,8 +191,13 @@
     d.setUTCDate(d.getUTCDate() + n);
     return d.toISOString().slice(0, 10);
   }
-  /* The "below cost on purpose" tick holds only for the exact prices it was given for: change a price and it lapses. */
-  function ackKey(st) { return st.p.offer + "|" + String(st.price.non).trim() + "|" + String(st.price.comp).trim(); }
+  /* The "below cost on purpose" tick holds only for the exact prices, and the exact below-cost options and break-evens,
+     it was given for: change a price, or a cost that moves a break-even or puts another option below cost, and it lapses. */
+  function ackKey(st) {
+    var m = model(st), want = st.p.offer === "both" ? ["non", "comp"] : [st.p.offer];
+    var below = m.errors.length ? [] : want.filter(function (k) { return m[k] && m[k].status === "loss"; }).map(function (k) { return k + "<" + m[k].breakEven; });
+    return st.p.offer + "|" + String(st.price.non).trim() + "|" + String(st.price.comp).trim() + "|" + below.join(",");
+  }
   /* What stops the proposal from being printed. An empty list means it may be printed. */
   function proposalBlockers(st, m) {
     var b = [], p = st.p, want = p.offer === "both" ? ["non", "comp"] : [p.offer];
