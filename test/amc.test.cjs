@@ -83,6 +83,8 @@ test("commas: Indian and international grouping are read; anything else is refus
   assert.equal(v("1,234,567"), "1234567.00");
   assert.equal(v("1,000"), "1000.00");
   for (const bad of ["1,5", "1,00,00", "80,50", "1,0000", ",100", "1,,000", "1,000,00", "12,3456", "-5", "1e3", "5.123", ".", "", "₹100"]) assert.equal(v(bad), "ERR", bad);
+  // Review fix: a group starting with 0 is a decimal comma ("0,250" calls a year is a quarter, not 250)
+  for (const bad of ["0,250", "00,500", "0,00,500"]) assert.equal(v(bad), "ERR", bad);
   const errs = [];
   A.read("80,50", "Travel cost per trip", "money", errs);
   assert.match(errs[0], /“80,50”.*comma may only separate thousands/);

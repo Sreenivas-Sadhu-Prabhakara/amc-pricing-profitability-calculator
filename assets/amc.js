@@ -33,7 +33,7 @@
   /* ---- reading what was typed ----
      A comma is accepted only as a well-formed thousands separator: Indian (1,00,000) or international (100,000).
      Anything else ("1,5", "1,00,00", "80,50") is refused with the text that was typed, never guessed at. */
-  var INDIAN = /^\d{1,2}(,\d\d)*,\d{3}$/, INTL = /^\d{1,3}(,\d{3})+$/;
+  var INDIAN = /^[1-9]\d?(,\d\d)*,\d{3}$/, INTL = /^[1-9]\d{0,2}(,\d{3})+$/; // a group never starts with 0: "0,750" is a decimal comma
   function blank(s) { return String(s === undefined || s === null ? "" : s).trim() === ""; }
   function parse(s, places) {
     s = String(s === undefined || s === null ? "" : s).trim();
