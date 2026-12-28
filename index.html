@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>AMC pricing and profitability calculator · Open MSME</title>
+  <meta name="description" content="Price an annual maintenance contract from its assets, visits, parts reserve, consumables, travel and technician cost: see the break-even, the margin at your price, comprehensive against non-comprehensive, and print a proposal. Free, in your browser, for AMC firms in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="AMC pricing and profitability calculator · Open MSME">
+  <meta property="og:description" content="Break-even and margin for an annual maintenance contract, comprehensive against non-comprehensive, and a printable proposal with scope and service levels.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">AMC pricing</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero noprint">
+      <div class="wrap">
+        <div class="eyebrow">Field service · AMC · India &amp; Philippines</div>
+        <h1>Price an AMC before you sign it</h1>
+        <p class="lede">Build the contract from its assets, visits, parts reserve, consumables, travel and technician time. See what it costs you, the margin at your price, comprehensive against non-comprehensive, and print the proposal.</p>
+        <div class="who">
+          <span class="pill">Aircon, RO, lift, DG, fire, IT</span>
+          <span class="pill">Your own costs, no fixed rates</span>
+          <span class="pill">Data stays in this browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="errors" id="store-msg" role="alert"></div>
+      <nav class="seg tabs noprint" aria-label="Sections">
+        <button type="button" data-tab="costs">1 Your costs</button>
+        <button type="button" data-tab="assets">2 Assets</button>
+        <button type="button" data-tab="price">3 Price &amp; margin</button>
+        <button type="button" data-tab="proposal">4 Proposal</button>
+        <button type="button" data-tab="help">How it works</button>
+      </nav>
+      <div id="panel"></div>
+
+      <section class="card prose" id="help" hidden>
+        <h2>How it works</h2>
+        <p>The tool adds up what one year of the contract costs you, line by line, from figures you type. Nothing is looked up and no rate is built in. A blank box stops the calculation: type 0 where there really is none.</p>
+        <ul>
+          <li><strong>Technician cost per hour</strong> = monthly cost of one technician ÷ productive hours a month. Use the full cost (pay, statutory contributions, allowances), and only the hours a technician actually spends at sites or travelling to them.</li>
+          <li><strong>Preventive labour</strong> = units × services a year × hours per service × technicians per visit × cost per hour.</li>
+          <li><strong>Travel</strong> is per trip, for the whole crew: the fare or fuel, and the crew's time on the road. Every scheduled visit is one trip, and every breakdown call is counted as one more trip of its own.</li>
+          <li><strong>Breakdown calls</strong> = units × expected calls a year. The labour is calls × hours per call × crew × cost per hour.</li>
+          <li><strong>Consumables</strong> = units × services a year × consumables per service. They are counted in both kinds of contract.</li>
+          <li><strong>Parts reserve</strong> = units × the parts you expect to replace per unit in a year. It is counted only in the comprehensive contract; in the non-comprehensive one the customer pays for parts separately.</li>
+          <li><strong>Overhead</strong> is your percentage on top of all of the above, parts included.</li>
+        </ul>
+        <p><strong>Break-even price</strong> = direct cost + overhead, rounded up to the next paisa or centavo, so quoting it never loses money. Lines on screen are each rounded to the paisa, so they can differ from the total by a paisa or two; the total is worked from the exact figures.</p>
+        <p><strong>Margin on price</strong> = profit ÷ your price. <strong>Markup on cost</strong> = profit ÷ break-even cost. They are different numbers: a 25% markup is only a 20% margin. Whether a price makes or loses money is decided on the exact figures, so a price one paisa short shows as a loss, never as break-even. Percentages are rounded half away from zero to one decimal.</p>
+        <p><strong>Parts headroom.</strong> The parts reserve is your guess at an average year. For the comprehensive price the tool works out how much parts spend the price can carry before the contract loses money: price ÷ (1 + overhead) − every other direct cost. If one compressor or one controller card would eat that, the price is thin.</p>
+
+        <h2>Worked example with made-up numbers</h2>
+        <p>These figures are invented to show the arithmetic. Do not copy them for your own contracts.</p>
+        <p>One technician costs ₹24,000 a month for 160 productive hours: ₹150 an hour, and a crew of two ₹300 an hour. Four scheduled visits a year. Each trip costs ₹400 in fuel and 1.5 hours of travel. Overhead 10%. The assets are 6 split ACs (4 services a year, 0.75 h each, ₹60 consumables, 0.5 breakdown calls a year, 1.5 h a call, ₹1,200 parts reserve) and 2 cassette ACs (4 services, 1.25 h, ₹150, 1 call, 2 h, ₹3,500).</p>
+        <ul>
+          <li>Preventive labour: (6×4×0.75 + 2×4×1.25) = 28 h × ₹300 = ₹8,400. Visit travel ₹1,600 and travel time 4 × 1.5 × ₹300 = ₹1,800.</li>
+          <li>Breakdown calls: 6×0.5 + 2×1 = 5 calls. Labour (3×1.5 + 2×2) = 8.5 h × ₹300 = ₹2,550. Travel 5 × ₹400 = ₹2,000 and travel time 5 × 1.5 × ₹300 = ₹2,250.</li>
+          <li>Consumables: 6×4×₹60 + 2×4×₹150 = ₹2,640. Non-comprehensive direct cost ₹21,240, overhead ₹2,124, break-even <strong>₹23,364</strong>.</li>
+          <li>Parts reserve 6×₹1,200 + 2×₹3,500 = ₹14,200. Comprehensive direct cost ₹35,440, overhead ₹3,544, break-even <strong>₹38,984</strong>.</li>
+          <li>Quoted ₹28,000 non-comprehensive: profit ₹4,636, margin 16.6%, markup 19.8%. Quoted ₹45,000 comprehensive: profit ₹6,016, margin 13.4%, markup 15.4%.</li>
+          <li>Parts headroom: ₹45,000 ÷ 1.10 − ₹21,240 = ₹19,669.09, which is 1.38 times the ₹14,200 reserve.</li>
+        </ul>
+
+        <h2>What it does not do</h2>
+        <ul>
+          <li>It does not know what parts fail or what they cost. The reserve, the call rate and the hours are your own estimates; check them against last year's job cards.</li>
+          <li>It prices one contract year. Price rises over a multi-year contract, instalments, penalties for missing the response time, and the cost of standby stock are not modelled.</li>
+          <li>The response time you promise is printed in the proposal but does not change the cost. If a faster response needs a technician on standby, add that cost yourself.</li>
+          <li>It does not know any tax rate. If you enter one for the proposal, it is your own figure: check the current rate and whether it applies to you. Prices are before tax everywhere else.</li>
+          <li>It does not convert currencies. Switching between ₹ and ₱ changes the sign only.</li>
+          <li>The proposal is your own commercial document, not a prescribed form, and not a tax invoice.</li>
+        </ul>
+        <div class="note">Your quote is kept only in this browser on this device. Clearing site data deletes it, and other devices do not see it. Save a quote file under Your costs to keep a copy or move it.</div>
+        <p>For the visit register and renewals after you sign, see the <a href="https://sreenivas-sadhu-prabhakara.github.io/amc-renewal-revenue-engine/">AMC Renewal Revenue Engine</a>, another Open MSME tool.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot noprint">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/amc.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.DS_Store
+.tmp/
+node_modules/
+*.swp
+# a saved quote holds your costs and your customer's details
+amc-quote-*.json
